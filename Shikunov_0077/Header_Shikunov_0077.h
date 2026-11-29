@@ -7,6 +7,7 @@
 #include <vector>
 #include <compare>
 #include <algorithm>
+#include <iomanip>
 
 namespace MIREA_KB3_ALGIS {
 
@@ -467,6 +468,22 @@ namespace MIREA_KB3_ALGIS {
                 if (!hasEdges) std::cout << "None";
                 std::cout << "\n";
             }
+        }
+
+        void PrintAdjMatrix() {
+            std::cout << "Матрица смежности графа:\n    ";
+            for (int i = 0; i < this->_nodes.size(); ++i) {
+                std::cout << std::setw(3) << this->_nodes[i].key.id; // Выделяем 3 символа под каждое число
+            }
+            std::cout << "\n";
+            for (int i = 0; i < this->_nodes.size(); ++i) {
+                std::cout << std::setw(3) << this->_nodes[i].key.id << " "; // Для названия строки
+                for (int j = 0; j < this->_nodes.size(); ++j) {
+                    std::cout << std::setw(3) << (this->_adjMatrix[i * 50 + j].link ? 1 : 0);
+                }
+                std::cout << "\n";
+            }
+            std::cout << "\n";
         }
 
         virtual void ResetEdgesType() override {
