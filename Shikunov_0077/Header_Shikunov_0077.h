@@ -129,7 +129,7 @@ namespace MIREA_KB3_ALGIS {
             }
             return true;
         }
-        
+
         int _size = 0;
 
         virtual Value Find(Key key) override {
@@ -181,7 +181,7 @@ namespace MIREA_KB3_ALGIS {
 
         virtual void PrintTree() override {
             if (IsEmpty()) return;
-            PrintNode(this->_root, 0);
+            PrintNode(this->_root, 0, "");
         }
 
         virtual Iterator_Shikunov_0077<Key, Value> begin() noexcept override {
@@ -267,15 +267,22 @@ namespace MIREA_KB3_ALGIS {
             return -1;
         }
 
-        void PrintNode(int idx, int depth) {
+        void PrintNode(int idx, int depth, const std::string& prefix = "") {
             if (idx == -1) return;
-            std::string indent(depth * 4, ' ');
-            std::cout << indent << "[" << this->_array[idx].key << " : " << this->_array[idx].value
-                << "] (tin: " << this->_array[idx].tin << ", tout: " << this->_array[idx].tout << ")\n";
+
+            std::cout << prefix;
+            if (depth > 0) std::cout << "+-- ";
+
+            std::cout << this->_array[idx].key << " : " << this->_array[idx].value
+                << " [tin=" << this->_array[idx].tin << ", tout=" << this->_array[idx].tout << "]\n";
 
             int child = this->_array[idx].leftSon;
             while (child != -1) {
-                PrintNode(child, depth + 1);
+                std::string nextPrefix = prefix;
+                if (depth > 0) {
+                    nextPrefix += (this->_array[idx].rightSibling != -1) ? "|   " : "    ";
+                }
+                PrintNode(child, depth + 1, nextPrefix);
                 child = this->_array[child].rightSibling;
             }
         }

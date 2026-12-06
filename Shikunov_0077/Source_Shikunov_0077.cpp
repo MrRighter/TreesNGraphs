@@ -60,13 +60,12 @@ int main() {
     graph.addEdge(Key_Shikunov_0077(12), Key_Shikunov_0077(1), "back1", 1);
     graph.addEdge(Key_Shikunov_0077(3), Key_Shikunov_0077(5), "cross1", 4);
     graph.addEdge(Key_Shikunov_0077(6), Key_Shikunov_0077(10), "cross2", 5);
+    graph.addEdge(Key_Shikunov_0077(1), Key_Shikunov_0077(5), "fwd1", 2);
 
     // Компонента связности 2 (простой цикл)
     graph.addEdge(Key_Shikunov_0077(13), Key_Shikunov_0077(14), "e12", 1);
     graph.addEdge(Key_Shikunov_0077(14), Key_Shikunov_0077(15), "e13", 1);
     graph.addEdge(Key_Shikunov_0077(15), Key_Shikunov_0077(13), "e14", 1);
-
-    graph.addEdge(Key_Shikunov_0077(1), Key_Shikunov_0077(5), "fwd1", 2);
 
     // Компонента связности 3 (изолированная вершина)
     // Вершина 16 не имеет дуг
