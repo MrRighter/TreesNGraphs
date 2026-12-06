@@ -6,7 +6,7 @@ using namespace MIREA_KB3_ALGIS;
 int main() {
     std::setlocale(LC_ALL, "Russian");
 
-    std::cout << "=== ТЕСТИРОВАНИЕ ДЕРЕВА (Ручное заполнение) ===\n\n";
+    std::cout << "===== ТЕСТИРОВАНИЕ ДЕРЕВА (Ручное заполнение) =====\n\n";
 
     Key_Shikunov_0077 key1(1);
     Value_Shikunov_0077 value1(10);
@@ -19,23 +19,23 @@ int main() {
     tree.Insert(Key_Shikunov_0077(4), Value_Shikunov_0077(400), Key_Shikunov_0077(2));
     tree.Insert(Key_Shikunov_0077(5), Value_Shikunov_0077(500), Key_Shikunov_0077(2));
 
-    std::cout << "Вывод дерева (PrintTree):\n";
+    std::cout << "= Вывод дерева (PrintTree) =\n";
     tree.PrintTree();
 
-    std::cout << "\nИтератор (Симметричный обход):\n";
+    std::cout << "\n= Итератор (Симметричный обход) =\n";
     for (auto node : tree) {
         std::cout << node << " ";
     }
     std::cout << "\n";
 
-    std::cout << "\nПрикладная задача (узлы справа):\n";
+    std::cout << "\n= Прикладная задача (узлы справа) =\n";
     Key_Shikunov_0077 searchKey;
     std::cout << "Введите ID ключа для поиска правых братьев (например, 2): ";
     std::cin >> searchKey.id;
     tree.PrintRightSiblings(searchKey);
 
 
-    std::cout << "\n\n\n=== ТЕСТИРОВАНИЕ ГРАФА (16 вершин, 3 компоненты связности) ===\n";
+    std::cout << "\n\n\n===== ТЕСТИРОВАНИЕ ГРАФА (16 вершин, 3 компоненты связности) =====\n";
 
     Graph_Shikunov_0077<Key_Shikunov_0077, Value_Shikunov_0077> graph;
 
@@ -73,11 +73,11 @@ int main() {
     graph.CalcForest();
     graph.MarkAllLinks();
 
-    std::cout << "\nИсходный граф и типы его дуг:\n";
+    std::cout << "\n= Исходный граф и типы его дуг =\n";
     graph.PrintAdjMatrix();
     graph.PrintGraph();
 
-    std::cout << "\nЛеса деревьев (Результат обхода DFS):\n";
+    std::cout << "\n= Леса деревьев (Результат обхода DFS) =\n";
     for (int i = 0; i < graph.getNodes().size(); ++i) {
         auto* t = graph.getTree(i);
         if (t) {
@@ -86,11 +86,11 @@ int main() {
         }
     }
 
-    std::cout << "\nПрикладная задача (глубина поперечных дуг):\n";
+    std::cout << "\n= Прикладная задача (глубина поперечных дуг) =\n";
     graph.PrintCrossEdgesDepth();
 
 
-    std::cout << "\n\n=== Проверка полученного дерева из леса (treePtr) ===\n";
+    std::cout << "\n\n===== Проверка полученного дерева из леса (treePtr) =====\n";
 
     ITree<Key_Shikunov_0077, Value_Shikunov_0077, Iterator_Shikunov_0077<Key_Shikunov_0077, Value_Shikunov_0077>>* treePtr = graph.getTree(0);
 

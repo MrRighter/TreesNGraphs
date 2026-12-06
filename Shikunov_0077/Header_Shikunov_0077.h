@@ -254,9 +254,9 @@ namespace MIREA_KB3_ALGIS {
 
         void PrintRightSiblings(Key key) {
             int idx = FindIndex(key);
-            if (idx == -1) { std::cout << "Node not found.\n"; return; }
+            if (idx == -1) { std::cout << "Узел не найден.\n"; return; }
             int sib = this->_array[idx].rightSibling;
-            std::cout << "Siblings to the right of " << key << ":\n";
+            std::cout << "Братья справа от " << key << ":\n";
             bool found = false;
             while (sib != -1) {
                 std::cout << "  Key: " << this->_array[sib].key << ", Value: " << this->_array[sib].value << "\n";
@@ -494,7 +494,7 @@ namespace MIREA_KB3_ALGIS {
         }
 
         virtual void PrintGraph() override {
-            std::cout << "Graph (Adjacency Matrix):\n";
+            std::cout << "Граф (матрица смежности):\n";
             for (const auto& node : this->_nodes) {
                 std::cout << "[" << node.key << "] -> ";
                 bool hasEdges = false;
@@ -533,7 +533,7 @@ namespace MIREA_KB3_ALGIS {
         }
 
         void PrintCrossEdgesDepth() {
-            std::cout << "Cross edges depths:\n";
+            std::cout << "Глубины поперечных дуг:\n";
             for (int i = 0; i < this->_nodes.size(); ++i) {
                 for (int j = 0; j < this->_nodes.size(); ++j) {
                     if (this->_adjMatrix[i * 50 + j].link) {
@@ -548,8 +548,8 @@ namespace MIREA_KB3_ALGIS {
                                 if (tree->getNode(u)) depthU = myTree->getDepth(u);
                                 if (tree->getNode(v)) depthV = myTree->getDepth(v);
                             }
-                            std::cout << "Cross Edge (" << u << " -> " << v << "): Depth of " << u << " = " << depthU
-                                << ", Depth of " << v << " = " << depthV << "\n";
+                            std::cout << "Поперечная дуга (" << u << " -> " << v << "): Глубина " << u << " = " << depthU
+                                << ", Глубина " << v << " = " << depthV << "\n";
                         }
                     }
                 }
