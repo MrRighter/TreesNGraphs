@@ -58,19 +58,38 @@ namespace MIREA_KB3_ALGIS {
         Iterator_Shikunov_0077& operator++() {
             if (!treePtr || currentIndex == -1) return *this;
 
-            int rightSib = treePtr->getRightSiblingIndex(currentIndex);
-            if (rightSib != -1) {
-                currentIndex = rightSib;
-                int leftChild = treePtr->getLeftChildIndex(currentIndex);
-                while (leftChild != -1) {
-                    currentIndex = leftChild;
-                    leftChild = treePtr->getLeftChildIndex(currentIndex);
+            // Если есть первый сын и у него есть второй брат (т.е. есть правое поддерево)
+            int first = treePtr->getLeftChildIndex(currentIndex);
+            if (first != -1) {
+                int second = treePtr->getRightSiblingIndex(first);
+                if (second != -1) {
+                    currentIndex = leftDescent(second);
+                    return *this;
                 }
             }
-            else {
-                currentIndex = treePtr->getParentIndex(currentIndex);
+
+            // Иначе поднимаемся наверх
+            int cur = currentIndex;
+            while (true) {
+                int parent = treePtr->getParentIndex(cur);
+                if (parent == -1) {
+                    currentIndex = -1; // Дошли до конца
+                    return *this;
+                }
+
+                // Если мы были левым сыном, то выводим родителя
+                if (treePtr->getLeftChildIndex(parent) == cur) {
+                    currentIndex = parent;
+                    return *this;
+                }
+                // Если мы были правым братом, ищем следующего брата
+                int sibling = treePtr->getRightSiblingIndex(cur);
+                if (sibling != -1) {
+                    currentIndex = leftDescent(sibling);
+                    return *this;
+                }
+                cur = parent;
             }
-            return *this;
         }
 
         Iterator_Shikunov_0077 operator++(int) {
@@ -90,6 +109,15 @@ namespace MIREA_KB3_ALGIS {
     private:
         Tree_Shikunov_0077<Key, Value>* treePtr;
         int currentIndex;
+
+        int leftDescent(int idx) {
+            int child = treePtr->getLeftChildIndex(idx);
+            while (child != -1) {
+                idx = child;
+                child = treePtr->getLeftChildIndex(idx);
+            }
+            return idx;
+        }
     };
 
 
@@ -98,6 +126,8 @@ namespace MIREA_KB3_ALGIS {
         friend class Iterator_Shikunov_0077<Key, Value>;
     public:
         virtual bool Insert(Key key, Value value, Key parent = Key{}, int tin = -1) override {
+            if (FindIndex(key) != -1) return false;
+
             if (this->_root == -1) {
                 this->_array[0].key = key;
                 this->_array[0].value = value;
@@ -430,14 +460,17 @@ namespace MIREA_KB3_ALGIS {
                         auto* nodeV = tree.getNode(v);
 
                         if (nodeU && nodeV) {
-                            if (tree.IsChild(v, u)) {
-                                this->_adjMatrix[i * 50 + j].type = LinkType::TREE;
+                            if (u == v) {
+                                this->_adjMatrix[i * 50 + j].type = LinkType::BACK; // Петля
                             }
-                            else if (tree.IsAncestor(u, v)) {
-                                this->_adjMatrix[i * 50 + j].type = LinkType::BACK;
+                            else if (tree.getParentNode(v) == nodeU) {
+                                this->_adjMatrix[i * 50 + j].type = LinkType::TREE;
                             }
                             else if (tree.IsAncestor(v, u)) {
                                 this->_adjMatrix[i * 50 + j].type = LinkType::FORWARD;
+                            }
+                            else if (tree.IsAncestor(u, v)) {
+                                this->_adjMatrix[i * 50 + j].type = LinkType::BACK;
                             }
                             else {
                                 this->_adjMatrix[i * 50 + j].type = LinkType::INTERNAL_CROSS;
@@ -480,11 +513,11 @@ namespace MIREA_KB3_ALGIS {
         void PrintAdjMatrix() {
             std::cout << "Матрица смежности графа:\n    ";
             for (int i = 0; i < this->_nodes.size(); ++i) {
-                std::cout << std::setw(3) << this->_nodes[i].key.id; // Выделяем 3 символа под каждое число
+                std::cout << std::setw(3) << this->_nodes[i].key.id;
             }
             std::cout << "\n";
             for (int i = 0; i < this->_nodes.size(); ++i) {
-                std::cout << std::setw(3) << this->_nodes[i].key.id << " "; // Для названия строки
+                std::cout << std::setw(3) << this->_nodes[i].key.id << " ";
                 for (int j = 0; j < this->_nodes.size(); ++j) {
                     std::cout << std::setw(3) << (this->_adjMatrix[i * 50 + j].link ? 1 : 0);
                 }
